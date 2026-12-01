@@ -40,6 +40,13 @@ Independent development and formal analysis of post-quantum cryptographic primit
 - **Profiles & Performance:** Targets three fixed-size profiles — **SP-288/35** (default, 13,672-byte signatures, ≈140-bit quantum / 256-bit classical floor), **NIST Level 1+** (7,976 B), and **NIST Level 3+** (10,296 B). Achieves sub-5 ms signing and verification on compact profiles while fitting within a 32 KiB internal stack budget.
 - **Verification & Evidence:** Cross-checked byte-for-byte against an independent Python reference model and frozen KATs, validated with 440M+ libFuzzer runs, mutation testing, Kani formal helper proofs, Miri, and constant-time checks (`dudect`). Accompanied by full academic white and yellow papers.
 
+#### 8. [SK3W3R — Zero-Dependency Cryptographic & PQC Posture Scanner](https://github.com/FutureProofsTech/SK3W3R)
+
+- **Architecture:** Live and offline cryptographic evidence scanner written in 100% safe Rust (`#![forbid(unsafe_code)]`) with zero third-party dependencies, built on a `no_std`, allocation-free cryptographic and parsing core (`sk3w3r-core`).
+- **Protocol & Primitive Coverage:** Implements full handshakes and posture probes from first principles for TLS 1.0–1.3, DTLS 1.2/1.3, QUIC v1/v2, HTTP/3, ECH (HPKE), SSH, IKEv1/v2 (PSK and EAP-TLS), DNSSEC, DANE, and 14 STARTTLS protocols, alongside FIPS 203 (ML-KEM), FIPS 204 (ML-DSA), and FIPS 205 (SLH-DSA) verification and hybrid key exchanges (`X25519MLKEM768`, `SecP256r1MLKEM768`, `SecP384r1MLKEM1024`).
+- **Offline Forensics & Reporting:** Audits X.509 chains, PKCS#7/8/10/12, JKS, COSE/CBOR, JWT/JWK, OpenPGP, TPM quotes, PCAPs, OCI layouts, archives, and binary signatures (Authenticode, ELF, Mach-O, APK, RPM, DEB, Sigstore), emitting deterministic CycloneDX 1.6/1.7 CBOM, SARIF 2.1.0, SIEM, JSON, and HTML reports.
+- **Verification & Status:** Pre-1.0 research/engineering baseline validated by 1,000+ deterministic unit/hostile-input tests, 64 end-to-end integration tests, OpenSSL 3.5 / Libreswan 5.4.1 interop vectors, and strict SSRF/bounds-checked egress controls.
+
 ---
 
 ### Project Support
