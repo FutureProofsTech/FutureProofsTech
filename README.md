@@ -47,6 +47,12 @@ Independent development and formal analysis of post-quantum cryptographic primit
 - **Offline Forensics & Reporting:** Audits X.509 chains, PKCS#7/8/10/12, JKS, COSE/CBOR, JWT/JWK, OpenPGP, TPM quotes, PCAPs, OCI layouts, archives, and binary signatures (Authenticode, ELF, Mach-O, APK, RPM, DEB, Sigstore), emitting deterministic CycloneDX 1.6/1.7 CBOM, SARIF 2.1.0, SIEM, JSON, and HTML reports.
 - **Verification & Status:** Pre-1.0 research/engineering baseline validated by 1,000+ deterministic unit/hostile-input tests, 64 end-to-end integration tests, OpenSSL 3.5 / Libreswan 5.4.1 interop vectors, and strict SSRF/bounds-checked egress controls.
 
+#### 9. [0l0 — Post-Quantum Confidential Transfers on Lattice Proofs](https://github.com/FutureProofsTech/0l0)
+
+- **Architecture:** From-scratch, zero-dependency post-quantum confidential-transfer stack implemented in 100% safe Rust (`#![forbid(unsafe_code)]`) with a `no_std`, allocation-free proof core (`sq-pq-core`). Combines 20×20 MLWE commitments over R_q = Z_q[X]/(X⁶⁴+1), R* short-preimage proofs, mixed-note proofs, Path-A range equations, and a live v9 chain/rollup settlement prototype (`sq-chain`).
+- **Performance & Scaling:** Proves a 1-in-2-out transfer in **~2.87 ms** and verifies in **~1.48 ms** (~98.8 KB proof wire / ~135.8 KB live transaction) without general-purpose R1CS circuits or trusted setup, scaling up to **~3,784 TPS** (8-core CPU ceiling) and **~10,000+ settlement TPS** via compact (~96 B) rollup state diffs.
+- **Verification & Evidence:** Backed by 278 release tests, Kani (14/14), Creusot (6/6 scalar proofs), AORAI+WP, Z3/Sage/SymPy algebraic checks, Loom concurrency models, `dudect` timing checks, 12.68M+ `libFuzzer` runs, and zero-missed `cargo-mutants` coverage, accompanied by full white and yellow papers.
+
 ---
 
 ### Project Support
