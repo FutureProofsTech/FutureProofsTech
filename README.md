@@ -53,6 +53,12 @@ Independent development and formal analysis of post-quantum cryptographic primit
 - **Performance & Scaling:** Proves a 1-in-2-out transfer in **~2.87 ms** and verifies in **~1.48 ms** (~98.8 KB proof wire / ~135.8 KB live transaction) without general-purpose R1CS circuits or trusted setup, scaling up to **~3,784 TPS** (8-core CPU ceiling) and **~10,000+ settlement TPS** via compact (~96 B) rollup state diffs.
 - **Verification & Evidence:** Backed by 278 release tests, Kani (14/14), Creusot (6/6 scalar proofs), AORAI+WP, Z3/Sage/SymPy algebraic checks, Loom concurrency models, `dudect` timing checks, 12.68M+ `libFuzzer` runs, and zero-missed `cargo-mutants` coverage, accompanied by full white and yellow papers.
 
+#### 10. [RMD-Q — Post-Quantum KEM, Lattice Signatures & Two-Family Hybrid](https://github.com/FutureProofsTech/RMD-Q)
+
+- **Architecture:** Compact post-quantum toolkit built around fixed-weight-secret module-LWE over $R_q = \mathbb{Z}_q[X]/(X^{256}+1)$ ($q = 3329$), implemented in strict, zero-dependency C90 with an AVX2 backend and a byte-exact Python reference. Ships a constant-time Fujisaki–Okamoto KEM, a lattice-only ML-DSA-shaped signature (`v5`, $q = 8380417$), and `HYB1` — an independent two-family composite pairing `v5` with round-3 `MAYO` under strict domain-separated envelopes.
+- **Performance & Footprint:** AVX2 KEM beats OpenSSL 3.5.9 ML-KEM across all 9 cells (**10.2 / 8.0 / 10.5 µs** at 512), while the Cortex-M4 KEM core links at **7.3 KiB** with $\le 64\text{ B}$ streaming frames. `v5-512` signatures are **1,186 B** (~half ML-DSA-44) with **0.032 ms** verification; `HYB1-512` delivers a two-family signature in **1,653 B** (**0.064 ms** verify).
+- **Verification & Honest Posture:** Gated by `bash run_all.sh` (`ALL_OK`), CBMC all-inputs proofs (14,000+ checks), Frama-C WP/EVA (2,459 goals), ASan/UBSan, Valgrind, 177M+ Atheris/libFuzzer runs, and `dudect`/Welch timing gates. Accompanied by full white and yellow papers, public break-me challenges (`L1–L4`), and transparent post-mortem records of earlier broken designs (`v3`/`v4` P0/P0.2 and K20 red-team findings).
+
 ---
 
 ### Project Support
